@@ -385,7 +385,7 @@ export class HoneyJar3dComponent implements AfterViewInit, OnChanges, OnDestroy 
     canvas.height = 400;
     const ctx = canvas.getContext('2d')!;
 
-    ctx.fillStyle = '#151311';
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, 512, 400);
 
     // خط متقطع للفتح
@@ -399,10 +399,10 @@ export class HoneyJar3dComponent implements AfterViewInit, OnChanges, OnDestroy 
     ctx.setLineDash([]);
 
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#E8DFD1';
-    ctx.font = '600 34px Cairo, sans-serif';
+    ctx.fillStyle = '#E5E5E5';
+    ctx.font = '600 34px "Noto Sans Arabic", Tajawal, sans-serif';
     ctx.fillText('Natural Yemeni', 256, 170);
-    ctx.font = '700 34px Cairo, sans-serif';
+    ctx.font = '700 34px "Noto Sans Arabic", Tajawal, sans-serif';
     ctx.fillText('—honey %100—', 256, 222);
 
     const tex = new THREE.CanvasTexture(canvas);
@@ -426,13 +426,13 @@ export class HoneyJar3dComponent implements AfterViewInit, OnChanges, OnDestroy 
       // الدائرة السوداء الرئيسية
       ctx.beginPath();
       ctx.arc(384, 410, 336, 0, Math.PI * 2);
-      ctx.fillStyle = '#151311';
+      ctx.fillStyle = '#000000';
       ctx.fill();
 
       // إطار ذهبي رفيع حول الدائرة
       ctx.beginPath();
       ctx.arc(384, 410, 326, 0, Math.PI * 2);
-      ctx.strokeStyle = '#C89B3C';
+      ctx.strokeStyle = '#FCA311';
       ctx.lineWidth = 6;
       ctx.stroke();
 
@@ -445,11 +445,11 @@ export class HoneyJar3dComponent implements AfterViewInit, OnChanges, OnDestroy 
         ctx.restore();
       } else {
         ctx.textAlign = 'center';
-        ctx.fillStyle = '#E5B84B';
-        ctx.font = '900 62px Cairo, sans-serif';
+        ctx.fillStyle = '#FCA311';
+        ctx.font = '700 62px "Noto Sans Arabic", Tajawal, sans-serif';
         ctx.fillText('عالم العسل', 384, 395);
-        ctx.fillStyle = '#D7C8B6';
-        ctx.font = '700 26px Cairo, sans-serif';
+        ctx.fillStyle = '#E5E5E5';
+        ctx.font = '700 26px "Noto Sans Arabic", Tajawal, sans-serif';
         ctx.fillText('YEMENI HONEY WORLD', 384, 455);
       }
     };

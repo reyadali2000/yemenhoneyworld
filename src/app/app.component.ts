@@ -1,13 +1,14 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
+import { CartDrawerComponent } from './components/cart-drawer/cart-drawer.component';
 import { CartService } from './services/cart.service';
 import { CatalogService } from './services/catalog.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, CartDrawerComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
@@ -30,10 +31,16 @@ export class AppComponent {
       .subscribe((event) => {
         this.currentUrl.set(event.urlAfterRedirects);
         this.mobileMenuOpen.set(false);
+        this.cart.closeDrawer();
       });
   }
 
   toggleMobileMenu(): void {
     this.mobileMenuOpen.update((v) => !v);
+  }
+
+  openCartDrawer(): void {
+    this.mobileMenuOpen.set(false);
+    this.cart.openDrawer();
   }
 }

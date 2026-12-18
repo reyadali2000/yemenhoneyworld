@@ -14,7 +14,7 @@ import { CatalogService } from '../../services/catalog.service';
           <span>/</span>
           <span>عن الشركة</span>
         </div>
-        <span class="page-hero-eyebrow">🏛️ الهوية المؤسسية والتاريخ</span>
+        <span class="page-hero-eyebrow">الهوية المؤسسية والتاريخ</span>
         <h1>عن {{ catalog.siteConfig.companyName }}</h1>
         <p>
           مسيرة ريادة في تقديم العسل اليمني الأصيل ومشتقات النحل والمنتجات الطبيعية الموثقة من
@@ -27,7 +27,7 @@ import { CatalogService } from '../../services/catalog.service';
       <div class="container story-grid">
         <div>
           <div class="section-heading">
-            <span class="eyebrow">✦ قصتنا وهويتنا</span>
+            <span class="eyebrow">قصتنا وهويتنا</span>
             <h2>من مناحل اليمن العريقة إلى موائد العالم</h2>
             <p>
               تأسست شركة عالم العسل اليمني انطلاقاً من رسالة واضحة: الحفاظ على سمعة العسل اليمني
@@ -48,21 +48,24 @@ import { CatalogService } from '../../services/catalog.service';
 
         <div class="vision-cards">
           <div class="v-card">
-            <h3>🎯 رؤيتنا</h3>
+            <span class="v-idx">01</span>
+            <h3>رؤيتنا</h3>
             <p>
               أن نكون المرجع المؤسسي والتجاري الأول للعسل اليمني ومشتقات النحل الطبيعية في المنطقة
               والعالم تحت شعار «نحل اليمن إلى العالم».
             </p>
           </div>
           <div class="v-card">
-            <h3>🌿 رسالتنا</h3>
+            <span class="v-idx">02</span>
+            <h3>رسالتنا</h3>
             <p>
               تقديم منتجات طبيعية 100% مفحوصة وموثقة طبياً وبيولوجياً، تلبي احتياجات المستهلك
               الباحث عن الصحة والشفاء، والتاجر الباحث عن الجودة المضمونة.
             </p>
           </div>
           <div class="v-card">
-            <h3>⚖️ قيمنا المؤسسية</h3>
+            <span class="v-idx">03</span>
+            <h3>قيمنا المؤسسية</h3>
             <p>
               الأمانة في المصدر، الشفافية في التصنيف والأسعار، الالتزام بمعايير السلامة الغذائية،
               وبناء شراكات تجارية مستدامة.
@@ -75,31 +78,31 @@ import { CatalogService } from '../../services/catalog.service';
     <section class="section-block-alt">
       <div class="container">
         <div class="section-heading">
-          <span class="eyebrow">✦ خريطة المصادر والمناحل</span>
+          <span class="eyebrow">خريطة المصادر والمناحل</span>
           <h2>أبرز المناطق التي نستمد منها أصالة منتجاتنا</h2>
         </div>
         <div class="origins-grid">
           <div class="origin-card">
-            <h4>🏔️ وادي دوعن — حضرموت</h4>
+            <h4>وادي دوعن — حضرموت</h4>
             <p>موطن عسل السدر الدوعني الملكي (قطفة أولى) وعسل السمر الدوعني الشهير عالمياً.</p>
           </div>
           <div class="origin-card">
-            <h4>⛰️ عصيم — عمران</h4>
+            <h4>عصيم — عمران</h4>
             <p>منبع عسل السدر العصيمي الجبلي الحر (VIP) ذي التركيز العالي والخواص العلاجية.</p>
           </div>
           <div class="origin-card">
-            <h4>🌾 أبين وتهامة وإب</h4>
+            <h4>أبين وتهامة وإب</h4>
             <p>مراعي عسل السمر الملكي وعسل السلام التهامي (صديق السكريين) وعسل المجرى الأبيض.</p>
           </div>
           <div class="origin-card">
-            <h4>🍇 صعدة والمدينة والقصيم</h4>
+            <h4>صعدة والمدينة والقصيم</h4>
             <p>مصادر الزبيب الأسود الدماجي واللوز البلدي اليمني، إلى جانب تمور عجوة المدينة والسكري.</p>
           </div>
         </div>
 
         <div style="margin-top:2.25rem;display:flex;gap:1rem;flex-wrap:wrap;">
           <a routerLink="/activities" class="btn-obsidian">استعراض قطاعاتنا وأنشطتنا ←</a>
-          <a routerLink="/shop" class="btn-gold">🛍️ زيارة المتجر الإلكتروني</a>
+          <a routerLink="/shop" class="btn-gold">زيارة المتجر الإلكتروني</a>
         </div>
       </div>
     </section>
@@ -127,11 +130,19 @@ import { CatalogService } from '../../services/catalog.service';
 
     .v-card {
       background: var(--bg-card);
-      border: 1.5px solid var(--border-color);
-      border-right: 4px solid var(--gold-primary);
+      border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
-      padding: 1.35rem;
+      padding: 1.35rem 1.45rem;
       box-shadow: var(--shadow-sm);
+    }
+
+    .v-idx {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold-primary);
+      margin-bottom: 0.25rem;
     }
 
     .v-card h3 {

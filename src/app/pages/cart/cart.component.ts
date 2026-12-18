@@ -18,7 +18,7 @@ import { CatalogService } from '../../services/catalog.service';
           <span>/</span>
           <span>سلة الطلبات</span>
         </div>
-        <span class="page-hero-eyebrow">🛒 مراجعة الطلب وإرساله</span>
+        <span class="page-hero-eyebrow">مراجعة الطلب وإرساله</span>
         <h1>سلة الطلبات</h1>
         <p>
           راجع الأصناف والكميات المختارة، وأرسل طلبك مباشرة عبر واتساب إلى الرقم الرسمي
@@ -31,10 +31,14 @@ import { CatalogService } from '../../services/catalog.service';
       <div class="container">
         @if (cart.items().length === 0) {
           <div class="empty-cart-box">
-            <div class="empty-icon">🛒</div>
+            <div class="empty-icon" aria-hidden="true">
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+              </svg>
+            </div>
             <h2>سلة الطلبات فارغة حالياً</h2>
             <p>يمكنك تصفح أقسام المتجر الإلكتروني وإضافة الأصناف التي ترغب في طلبها.</p>
-            <a routerLink="/shop" class="btn-gold">🛍️ الانتقال إلى المتجر الإلكتروني</a>
+            <a routerLink="/shop" class="btn-gold">الانتقال إلى المتجر الإلكتروني</a>
           </div>
         } @else {
           <div class="cart-grid">
@@ -75,7 +79,7 @@ import { CatalogService } from '../../services/catalog.service';
                       class="remove-btn"
                       (click)="cart.removeItem(entry.product.code)"
                     >
-                      🗑️ حذف
+                      حذف
                     </button>
                   </div>
                 </article>
@@ -91,7 +95,7 @@ import { CatalogService } from '../../services/catalog.service';
 
             <!-- ملخص الطلب وبيانات العميل -->
             <aside class="checkout-panel">
-              <h2>📋 ملخص الطلب وإرساله للواتساب</h2>
+              <h2>ملخص الطلب وإرساله للواتساب</h2>
 
               <div class="summary-box">
                 <div class="sum-line">
@@ -110,7 +114,7 @@ import { CatalogService } from '../../services/catalog.service';
               </div>
 
               <div class="customer-fields">
-                <h3>👤 بيانات العميل والتوصيل (اختياري)</h3>
+                <h3>بيانات العميل والتوصيل (اختياري)</h3>
                 <input type="text" [(ngModel)]="customer.name" placeholder="الاسم الكريم" />
                 <input type="text" dir="ltr" [(ngModel)]="customer.phone" placeholder="رقم الجوال للتواصل" />
                 <input type="text" [(ngModel)]="customer.address" placeholder="المدينة / العنوان" />
@@ -118,7 +122,7 @@ import { CatalogService } from '../../services/catalog.service';
               </div>
 
               <button type="button" class="btn-whatsapp-checkout" (click)="sendToWhatsApp()">
-                💬 إرسال الطلب الآن إلى واتساب ({{ catalog.siteConfig.contact.whatsappDisplay }})
+                إرسال الطلب الآن إلى واتساب ({{ catalog.siteConfig.contact.whatsappDisplay }})
               </button>
             </aside>
           </div>
@@ -257,9 +261,9 @@ import { CatalogService } from '../../services/catalog.service';
     }
 
     .clear-all-btn {
-      background: #FEE2E2;
-      color: #991B1B;
-      border: 1px solid #FCA5A5;
+      background: #E5E5E5;
+      color: #000000;
+      border: 1px solid #14213D;
       padding: 0.65rem 1.15rem;
       border-radius: 999px;
       font-weight: 800;
@@ -297,7 +301,7 @@ import { CatalogService } from '../../services/catalog.service';
     }
 
     .sum-line.total {
-      border-top: 1px solid rgba(229, 184, 75, 0.25);
+      border-top: 1px solid rgba(252, 163, 17, 0.3);
       padding-top: 0.55rem;
       margin-top: 0.4rem;
       font-size: 1.08rem;
@@ -336,8 +340,8 @@ import { CatalogService } from '../../services/catalog.service';
 
     .btn-whatsapp-checkout {
       width: 100%;
-      background: #15803D;
-      color: #FFFFFF;
+      background: #FCA311;
+      color: #000000;
       border: none;
       padding: 0.95rem 1.2rem;
       border-radius: var(--radius-md);
@@ -347,7 +351,8 @@ import { CatalogService } from '../../services/catalog.service';
     }
 
     .btn-whatsapp-checkout:hover {
-      background: #166534;
+      background: #14213D;
+      color: #FCA311;
     }
 
     @media (max-width: 900px) {

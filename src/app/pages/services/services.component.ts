@@ -14,7 +14,7 @@ import { CatalogService } from '../../services/catalog.service';
           <span>/</span>
           <span>خدماتنا</span>
         </div>
-        <span class="page-hero-eyebrow">🤝 خدمات الأفراد والشركات</span>
+        <span class="page-hero-eyebrow">خدمات الأفراد والشركات</span>
         <h1>الخدمات التجارية والمؤسسية</h1>
         <p>
           نقدّم باقة متكاملة من الخدمات التي تخدم المستهلك الفردي، المتاجر والموزعين، وشركاء
@@ -25,10 +25,10 @@ import { CatalogService } from '../../services/catalog.service';
 
     <section class="section-block">
       <div class="container services-full-grid">
-        @for (srv of catalog.services; track srv.id) {
+        @for (srv of catalog.services; track srv.id; let idx = $index) {
           <article class="service-full-card">
             <div class="srv-head">
-              <div class="srv-icon">{{ srv.icon }}</div>
+              <div class="srv-idx">0{{ idx + 1 }}</div>
               <div>
                 <span class="srv-audience">{{ srv.audience }}</span>
                 <h2>{{ srv.title }}</h2>
@@ -56,7 +56,7 @@ import { CatalogService } from '../../services/catalog.service';
         </div>
         <div style="display:flex;gap:0.85rem;flex-wrap:wrap;">
           <a routerLink="/contact" class="btn-obsidian">تقديم طلب تواصل أو عرض سعر</a>
-          <a routerLink="/shop" class="btn-gold">🛍️ تصفح المتجر الإلكتروني</a>
+          <a routerLink="/shop" class="btn-gold">تصفح المتجر الإلكتروني</a>
         </div>
       </div>
     </section>
@@ -83,16 +83,18 @@ import { CatalogService } from '../../services/catalog.service';
       margin-bottom: 1rem;
     }
 
-    .srv-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
+    .srv-idx {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
       background: var(--obsidian);
       color: var(--gold-bright);
+      font-family: var(--font-display);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.75rem;
+      font-size: 1.45rem;
+      font-weight: 700;
       flex-shrink: 0;
     }
 
@@ -122,7 +124,7 @@ import { CatalogService } from '../../services/catalog.service';
       background: var(--bg-main);
       padding: 1rem 1.15rem;
       border-radius: var(--radius-sm);
-      border-right: 3px solid var(--gold-primary);
+      border: 1px solid var(--border-color);
     }
 
     .srv-features li {
@@ -132,7 +134,7 @@ import { CatalogService } from '../../services/catalog.service';
     }
 
     .srv-features li::before {
-      content: "✦ ";
+      content: "• ";
       color: var(--gold-primary);
       font-weight: 900;
     }

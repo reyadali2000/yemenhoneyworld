@@ -14,7 +14,7 @@ import { CatalogService } from '../../services/catalog.service';
           <span>/</span>
           <span>الفروع والانتشار</span>
         </div>
-        <span class="page-hero-eyebrow">📍 شبكة المعارض الرسمية</span>
+        <span class="page-hero-eyebrow">شبكة المعارض الرسمية</span>
         <h1>فروع شركة عالم العسل اليمني</h1>
         <p>
           نتواجد لخدمتكم عبر <strong>{{ catalog.branches.length }} فرعاً</strong> منتشرة في
@@ -42,7 +42,7 @@ import { CatalogService } from '../../services/catalog.service';
               [class.active]="selectedCity() === city"
               (click)="selectedCity.set(city)"
             >
-              📍 {{ city }} ({{ countByCity(city) }})
+              {{ city }} ({{ countByCity(city) }})
             </button>
           }
         </div>
@@ -51,7 +51,7 @@ import { CatalogService } from '../../services/catalog.service';
           @for (b of filteredBranches(); track b.id) {
             <article class="branch-card">
               <div class="branch-top">
-                <span class="branch-city">📍 {{ b.city }}</span>
+                <span class="branch-city">{{ b.city }}</span>
                 <span class="branch-type">{{ b.type }}</span>
               </div>
               <h2>{{ b.name }}</h2>
@@ -69,7 +69,7 @@ import { CatalogService } from '../../services/catalog.service';
         </div>
 
         <div style="margin-top:2.75rem;text-align:center;">
-          <a routerLink="/contact" class="btn-gold">📞 تواصل مع الإدارة أو أقرب فرع</a>
+          <a routerLink="/contact" class="btn-gold">تواصل مع الإدارة أو أقرب فرع</a>
         </div>
       </div>
     </section>

@@ -10,10 +10,25 @@ const STORAGE_KEY = 'YHW_NG_CART_V1';
 export class CartService {
   private readonly itemsSignal = signal<CartItem[]>(this.loadFromStorage());
   private readonly toastSignal = signal<string | null>(null);
+  private readonly drawerOpenSignal = signal<boolean>(false);
   private toastTimer: ReturnType<typeof setTimeout> | null = null;
 
   readonly items = this.itemsSignal.asReadonly();
   readonly toastMessage = this.toastSignal.asReadonly();
+  readonly isDrawerOpen = this.drawerOpenSignal.asReadonly();
+
+  openDrawer(): void {
+    this.drawerOpenSignal.set(true);
+    this.toastSignal.set(null);
+  }
+
+  closeDrawer(): void {
+    this.drawerOpenSignal.set(false);
+  }
+
+  toggleDrawer(): void {
+    this.drawerOpenSignal.update((open) => !open);
+  }
 
   readonly totalCount = computed(() =>
     this.itemsSignal().reduce((sum, item) => sum + item.quantity, 0)

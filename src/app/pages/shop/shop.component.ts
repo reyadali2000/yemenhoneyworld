@@ -18,15 +18,12 @@ import { CatalogService } from '../../services/catalog.service';
             <span>/</span>
             <span>المتجر الإلكتروني</span>
           </div>
-          <h1>🛍️ المتجر الإلكتروني — عالم العسل اليمني</h1>
+          <h1>المتجر الإلكتروني — عالم العسل اليمني</h1>
           <p>
             تصفح كافة المنتجات الموثقة، قارن الأسعار والفوائد الطبية، وأضف طلباتك إلى السلة لإرسالها
             مباشرة عبر واتساب.
           </p>
         </div>
-        <a routerLink="/shop/cart" class="btn-gold">
-          <span>🛒 عرض السلة ({{ cart.totalCount() }})</span>
-        </a>
       </div>
     </section>
 
@@ -41,7 +38,6 @@ import { CatalogService } from '../../services/catalog.service';
               [class.active]="selectedCategory() === cat.id"
               (click)="selectCategory(cat.id)"
             >
-              <span>{{ cat.icon }}</span>
               <span>{{ cat.shortName }}</span>
               <span class="pill-count">{{ catalog.getCountByCategory(cat.id) }}</span>
             </button>
@@ -52,7 +48,11 @@ import { CatalogService } from '../../services/catalog.service';
         <div class="shop-toolbar">
           <div class="toolbar-row">
             <div class="search-wrap">
-              <span class="search-ic">🔍</span>
+              <span class="search-ic" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+              </span>
               <input
                 type="search"
                 [ngModel]="searchQuery()"
@@ -89,14 +89,14 @@ import { CatalogService } from '../../services/catalog.service';
                 [class.active]="viewMode() === 'grid'"
                 (click)="viewMode.set('grid')"
               >
-                ⊞ بطاقات
+                بطاقات
               </button>
               <button
                 type="button"
                 [class.active]="viewMode() === 'table'"
                 (click)="viewMode.set('table')"
               >
-                ☰ جدول
+                جدول
               </button>
             </div>
           </div>
@@ -110,7 +110,7 @@ import { CatalogService } from '../../services/catalog.service';
           </span>
           @if (hasActiveFilters()) {
             <button type="button" class="reset-btn" (click)="resetFilters()">
-              ↺ إعادة ضبط الفلاتر
+              إعادة ضبط الفلاتر
             </button>
           }
         </div>
@@ -138,7 +138,6 @@ import { CatalogService } from '../../services/catalog.service';
                   <a [routerLink]="['/shop/product', item.code]" class="product-name">
                     {{ item.name }}
                   </a>
-                  <p class="product-benefit-snippet">{{ item.benefits }}</p>
 
                   <div class="product-bottom">
                     <div class="price-row">
@@ -152,7 +151,7 @@ import { CatalogService } from '../../services/catalog.service';
                         </div>
                       </div>
                       @if (item.altPrices.length > 0) {
-                        <span class="alt-price-note">📦 {{ item.altPrices[0] }}</span>
+                        <span class="alt-price-note">{{ item.altPrices[0] }}</span>
                       }
                     </div>
 
@@ -163,7 +162,7 @@ import { CatalogService } from '../../services/catalog.service';
                         [class.added]="justAddedCode() === item.code"
                         (click)="addToCart(item)"
                       >
-                        <span>{{ justAddedCode() === item.code ? '✓ تمت الإضافة' : '🛒 أضف للسلة' }}</span>
+                        <span>{{ justAddedCode() === item.code ? '✓ تمت الإضافة' : 'أضف للسلة' }}</span>
                       </button>
                       <a [routerLink]="['/shop/product', item.code]" class="btn-view">
                         <span>التفاصيل</span>
@@ -239,10 +238,10 @@ import { CatalogService } from '../../services/catalog.service';
   `,
   styles: [`
     .shop-header-band {
-      background: linear-gradient(135deg, #16100A, #261B11);
+      background: linear-gradient(135deg, #000000, #14213D);
       color: #FFFFFF;
-      padding: 2.25rem 0;
-      border-bottom: 2px solid var(--gold-primary);
+      padding: 6.75rem 0 2.35rem;
+      border-bottom: 2px solid #FCA311;
     }
 
     .shop-header-inner {
@@ -260,7 +259,7 @@ import { CatalogService } from '../../services/catalog.service';
     }
 
     .shop-header-band p {
-      color: #D7C8B6;
+      color: #E5E5E5;
       font-size: 0.95rem;
     }
 
@@ -279,7 +278,7 @@ import { CatalogService } from '../../services/catalog.service';
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      background: rgba(255, 253, 249, 0.7);
+      background: rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(14px) saturate(170%);
       -webkit-backdrop-filter: blur(14px) saturate(170%);
       border: 1.5px solid rgba(255, 255, 255, 0.85);
@@ -300,10 +299,10 @@ import { CatalogService } from '../../services/catalog.service';
     }
 
     .shop-cat-pill.active {
-      background: rgba(21, 16, 11, 0.84);
+      background: #14213D;
       backdrop-filter: var(--glass-blur);
-      color: var(--gold-bright);
-      border-color: rgba(255, 255, 255, 0.24);
+      color: #FCA311;
+      border-color: rgba(252, 163, 17, 0.55);
       box-shadow: var(--glass-specular-dark), var(--shadow-gold);
     }
 
@@ -321,7 +320,7 @@ import { CatalogService } from '../../services/catalog.service';
     }
 
     .shop-toolbar {
-      background: rgba(255, 253, 249, 0.72);
+      background: rgba(255, 255, 255, 0.86);
       backdrop-filter: blur(18px) saturate(175%);
       -webkit-backdrop-filter: blur(18px) saturate(175%);
       border: 1.5px solid rgba(255, 255, 255, 0.85);
@@ -364,8 +363,8 @@ import { CatalogService } from '../../services/catalog.service';
     .search-wrap input:focus,
     .shop-select:focus {
       outline: none;
-      border-color: var(--gold-primary);
-      box-shadow: 0 0 0 3px rgba(200, 141, 42, 0.18);
+      border-color: #FCA311;
+      box-shadow: 0 0 0 3px rgba(252, 163, 17, 0.22);
       background: #FFFFFF;
     }
 
@@ -428,16 +427,11 @@ import { CatalogService } from '../../services/catalog.service';
 
     .product-card {
       position: relative;
-      background: rgba(255, 253, 249, 0.68);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      background: #FFFFFF;
+      border: 1.5px solid #E5E5E5;
       border-radius: 26px;
       overflow: hidden;
-      box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
-        inset 0 -1px 0 rgba(200, 141, 42, 0.14),
-        0 10px 28px rgba(21, 16, 11, 0.06);
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       transition: var(--transition-fluid);
@@ -454,11 +448,8 @@ import { CatalogService } from '../../services/catalog.service';
 
     .product-card:hover {
       transform: translateY(-8px) scale(1.012);
-      border-color: rgba(229, 184, 75, 0.8);
-      box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-        0 24px 48px rgba(21, 16, 11, 0.14),
-        0 0 28px rgba(229, 184, 75, 0.22);
+      border-color: #FCA311;
+      box-shadow: var(--shadow-lg), 0 0 28px rgba(252, 163, 17, 0.2);
     }
 
     .product-media {
@@ -466,9 +457,8 @@ import { CatalogService } from '../../services/catalog.service';
       height: 230px;
       margin: 0.65rem 0.65rem 0;
       border-radius: 20px;
-      background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #EFE5D4 100%);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: inset 0 2px 10px rgba(21, 16, 11, 0.04);
+      background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #E5E5E5 100%);
+      border: 1px solid #E5E5E5;
       display: block;
       overflow: hidden;
     }
@@ -477,7 +467,7 @@ import { CatalogService } from '../../services/catalog.service';
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 50%, rgba(229, 184, 75, 0.18), transparent 65%);
+      background: radial-gradient(circle at 50% 50%, rgba(252, 163, 17, 0.16), transparent 65%);
       opacity: 0;
       transition: opacity 0.4s ease;
       pointer-events: none;
@@ -494,7 +484,7 @@ import { CatalogService } from '../../services/catalog.service';
       height: 100%;
       object-fit: contain;
       padding: 0.65rem;
-      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .product-card:hover .product-media img {
@@ -513,12 +503,9 @@ import { CatalogService } from '../../services/catalog.service';
     }
 
     .sku-tag {
-      background: rgba(18, 12, 7, 0.65);
-      backdrop-filter: blur(12px) saturate(170%);
-      -webkit-backdrop-filter: blur(12px) saturate(170%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      color: var(--gold-bright);
+      background: #000000;
+      border: 1px solid rgba(252, 163, 17, 0.45);
+      color: #FCA311;
       font-size: 0.74rem;
       font-weight: 800;
       padding: 0.2rem 0.65rem;
@@ -526,12 +513,9 @@ import { CatalogService } from '../../services/catalog.service';
     }
 
     .feat-tag {
-      background: rgba(229, 184, 75, 0.88);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 4px 10px rgba(0, 0, 0, 0.12);
-      color: var(--obsidian);
+      background: #FCA311;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      color: #000000;
       font-size: 0.73rem;
       font-weight: 800;
       padding: 0.2rem 0.65rem;
@@ -558,42 +542,24 @@ import { CatalogService } from '../../services/catalog.service';
     }
 
     .unit-tag {
-      background: rgba(255, 255, 255, 0.7);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(200, 141, 42, 0.28);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      color: var(--text-secondary);
+      background: #E5E5E5;
+      border: 1px solid rgba(20, 33, 61, 0.14);
+      color: #14213D;
       padding: 0.12rem 0.65rem;
       border-radius: 999px;
     }
 
     .product-name {
-      font-size: 1.08rem;
-      font-weight: 800;
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
       color: var(--obsidian);
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.85rem;
       line-height: 1.38;
     }
 
-    .product-benefit-snippet {
-      font-size: 0.83rem;
-      color: var(--text-secondary);
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      background: rgba(255, 255, 255, 0.52);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      padding: 0.6rem 0.8rem;
-      border-radius: 14px;
-      border-right: 3px solid var(--gold-primary);
-      margin-bottom: 1rem;
-      flex: 1;
-    }
-
     .product-bottom {
+      margin-top: auto;
       display: flex;
       flex-direction: column;
       gap: 0.85rem;
@@ -631,9 +597,9 @@ import { CatalogService } from '../../services/catalog.service';
     .alt-price-note {
       display: inline-block;
       font-size: 0.72rem;
-      color: var(--amber-accent);
-      background: rgba(200, 141, 42, 0.1);
-      border: 1px solid rgba(200, 141, 42, 0.25);
+      color: #14213D;
+      background: #E5E5E5;
+      border: 1px solid rgba(20, 33, 61, 0.18);
       padding: 0.18rem 0.55rem;
       border-radius: 999px;
       font-weight: 700;
@@ -652,8 +618,8 @@ import { CatalogService } from '../../services/catalog.service';
       align-items: center;
       justify-content: center;
       gap: 0.4rem;
-      background: linear-gradient(135deg, #F5D576 0%, var(--gold-bright) 48%, var(--gold-primary) 100%);
-      color: var(--obsidian);
+      background: #FCA311;
+      color: #000000;
       border: 1px solid rgba(255, 255, 255, 0.7);
       padding: 0.64rem 0.9rem;
       border-radius: 999px;
@@ -661,16 +627,12 @@ import { CatalogService } from '../../services/catalog.service';
       font-weight: 800;
       cursor: pointer;
       transition: var(--transition-fluid);
-      box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.75),
-        0 6px 16px rgba(200, 141, 42, 0.28);
+      box-shadow: 0 6px 16px rgba(252, 163, 17, 0.28);
     }
 
     .btn-cart-add:hover {
       transform: translateY(-2px) scale(1.02);
-      box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.85),
-        0 10px 24px rgba(200, 141, 42, 0.42);
+      box-shadow: 0 10px 24px rgba(252, 163, 17, 0.42);
       filter: brightness(1.04);
     }
 
@@ -679,10 +641,10 @@ import { CatalogService } from '../../services/catalog.service';
     }
 
     .btn-cart-add.added {
-      background: linear-gradient(135deg, #16A34A, #15803D);
-      color: #FFFFFF;
-      border-color: rgba(255, 255, 255, 0.45);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 18px rgba(21, 128, 61, 0.35);
+      background: #14213D;
+      color: #FCA311;
+      border-color: #FCA311;
+      box-shadow: 0 6px 18px rgba(20, 33, 61, 0.35);
     }
 
     .btn-view {
@@ -690,12 +652,9 @@ import { CatalogService } from '../../services/catalog.service';
       align-items: center;
       justify-content: center;
       gap: 0.3rem;
-      background: rgba(255, 255, 255, 0.62);
-      backdrop-filter: blur(12px) saturate(160%);
-      -webkit-backdrop-filter: blur(12px) saturate(160%);
-      color: var(--obsidian);
-      border: 1.5px solid rgba(255, 255, 255, 0.9);
-      box-shadow: var(--glass-specular-light), 0 4px 12px rgba(21, 16, 11, 0.06);
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5px solid #14213D;
       padding: 0.64rem 0.85rem;
       border-radius: 999px;
       font-size: 0.84rem;
@@ -708,12 +667,11 @@ import { CatalogService } from '../../services/catalog.service';
     }
 
     .btn-view:hover {
-      background: rgba(21, 16, 11, 0.88);
-      backdrop-filter: var(--glass-blur);
-      color: var(--gold-bright);
-      border-color: rgba(255, 255, 255, 0.24);
+      background: #000000;
+      color: #FCA311;
+      border-color: #FCA311;
       transform: translateY(-2px) scale(1.02);
-      box-shadow: var(--glass-specular-dark), var(--shadow-md);
+      box-shadow: var(--shadow-md);
     }
 
     .btn-view:hover .btn-view-arrow {
@@ -786,7 +744,7 @@ import { CatalogService } from '../../services/catalog.service';
 
     @media (max-width: 640px) {
       .shop-header-band {
-        padding: 1.75rem 0;
+        padding: 5.75rem 0 1.85rem;
       }
       .shop-header-band h1 {
         font-size: 1.45rem;

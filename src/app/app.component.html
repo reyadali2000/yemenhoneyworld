@@ -30,15 +30,32 @@
 
       <div class="nav-divider"></div>
 
-      <a routerLink="/shop" routerLinkActive="active-shop" class="btn-shop-entry">
-        <span>🛍️ المتجر الإلكتروني</span>
+      <a
+        routerLink="/shop"
+        routerLinkActive="active-shop"
+        class="btn-shop-entry"
+        title="المتجر الإلكتروني"
+        aria-label="المتجر الإلكتروني"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
       </a>
 
       @if (showCartButton()) {
-        <a routerLink="/shop/cart" routerLinkActive="active-cart" class="btn-cart-nav" title="سلة الطلبات">
-          <span>🛒 السلة</span>
+        <button
+          type="button"
+          class="btn-cart-nav"
+          [class.active-cart]="cart.isDrawerOpen()"
+          (click)="openCartDrawer()"
+          title="سلة الطلبات"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+          </svg>
+          <span>السلة</span>
           <span class="cart-count-pill">{{ cart.totalCount() }}</span>
-        </a>
+        </button>
       }
     </nav>
   </div>
@@ -85,18 +102,18 @@
           <li><a routerLink="/shop" [queryParams]="{ category: 'dates' }">التمور الفاخرة VIP</a></li>
           <li><a routerLink="/shop" [queryParams]="{ category: 'personal-care' }">منتجات العناية الشخصية</a></li>
           <li><a routerLink="/shop" [queryParams]="{ category: 'oils' }">الزيوت الطبيعية والبروبلس</a></li>
-          <li><a routerLink="/shop/cart">سلة الطلبات وإتمام الشراء</a></li>
+          <li><button type="button" class="footer-link-btn" (click)="openCartDrawer()">سلة الطلبات وإتمام الشراء</button></li>
         </ul>
       </div>
 
       <div>
         <h4>التواصل الرسمي</h4>
         <ul class="footer-links">
-          <li>📞 <strong dir="ltr">{{ catalog.siteConfig.contact.phonePrimary }}</strong></li>
-          <li>💬 واتساب: <span dir="ltr">{{ catalog.siteConfig.contact.whatsappDisplay }}</span></li>
-          <li>✉️ <span dir="ltr">{{ catalog.siteConfig.contact.email }}</span></li>
-          <li>🌍 <span dir="ltr">{{ catalog.siteConfig.contact.website }}</span></li>
-          <li>📍 {{ catalog.siteConfig.contact.addressMain }}</li>
+          <li>الهاتف: <strong dir="ltr">{{ catalog.siteConfig.contact.phonePrimary }}</strong></li>
+          <li>واتساب: <span dir="ltr">{{ catalog.siteConfig.contact.whatsappDisplay }}</span></li>
+          <li>البريد: <span dir="ltr">{{ catalog.siteConfig.contact.email }}</span></li>
+          <li>الموقع: <span dir="ltr">{{ catalog.siteConfig.contact.website }}</span></li>
+          <li>العنوان: {{ catalog.siteConfig.contact.addressMain }}</li>
         </ul>
       </div>
     </div>
@@ -110,16 +127,22 @@
 
 @if (cart.toastMessage(); as msg) {
   <div class="toast-banner" role="status" aria-live="polite">
-    <span>✅ {{ msg }}</span>
-    <a routerLink="/shop/cart" class="toast-action">عرض السلة ←</a>
+    <span>{{ msg }}</span>
+    <button type="button" class="toast-action" (click)="openCartDrawer()">عرض السلة ←</button>
   </div>
-} @else if (cart.totalCount() > 0 && currentUrl() !== '/shop/cart') {
-  <a routerLink="/shop/cart" class="floating-cart-dock" title="استعراض سلة الطلبات">
-    <span class="dock-icon">🛒</span>
+} @else if (cart.totalCount() > 0 && !cart.isDrawerOpen() && currentUrl() !== '/shop/cart') {
+  <button type="button" class="floating-cart-dock" (click)="openCartDrawer()" title="استعراض سلة الطلبات">
+    <span class="dock-icon" aria-hidden="true">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+      </svg>
+    </span>
     <div class="dock-info">
       <span class="dock-count">{{ cart.totalCount() }} أصناف في السلة</span>
       <strong class="dock-total">{{ catalog.formatPrice(cart.totalPrice()) }} {{ catalog.siteConfig.currency }}</strong>
     </div>
     <span class="dock-cta">إتمام الطلب ←</span>
-  </a>
+  </button>
 }
+
+<app-cart-drawer />

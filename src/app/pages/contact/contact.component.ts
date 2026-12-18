@@ -15,7 +15,7 @@ import { CatalogService } from '../../services/catalog.service';
           <span>/</span>
           <span>تواصل معنا</span>
         </div>
-        <span class="page-hero-eyebrow">📞 قنوات التواصل الرسمية</span>
+        <span class="page-hero-eyebrow">قنوات التواصل الرسمية</span>
         <h1>تواصل مع {{ catalog.siteConfig.companyName }}</h1>
         <p>
           نسعد باستقبال استفساراتكم العامة، طلبات الجملة والتصدير، وملاحظاتكم عبر قنواتنا الرسمية.
@@ -28,7 +28,7 @@ import { CatalogService } from '../../services/catalog.service';
         <!-- معلومات التواصل -->
         <div class="contact-info-stack">
           <div class="info-card">
-            <h3>📱 الاتصال المباشر والواتساب</h3>
+            <h3>الاتصال المباشر والواتساب</h3>
             <ul class="info-list">
               <li>
                 <strong>الجوال والواتساب الرسمي:</strong>
@@ -53,12 +53,12 @@ import { CatalogService } from '../../services/catalog.service';
               rel="noopener"
               class="btn-wa-direct"
             >
-              💬 محادثة مباشرة عبر واتساب
+              محادثة مباشرة عبر واتساب
             </a>
           </div>
 
           <div class="info-card">
-            <h3>🌐 القنوات الرقمية والعنوان</h3>
+            <h3>القنوات الرقمية والعنوان</h3>
             <ul class="info-list">
               <li>
                 <strong>البريد الإلكتروني:</strong>
@@ -86,7 +86,7 @@ import { CatalogService } from '../../services/catalog.service';
 
         <!-- نموذج مراسلة رسمي -->
         <div class="contact-form-card">
-          <h2>✉️ أرسل رسالة أو استفساراً رسمياً</h2>
+          <h2>أرسل رسالة أو استفساراً رسمياً</h2>
           <p>سيتم تجهيز رسالتك وإرسالها مباشرة إلى فريق خدمة العملاء والمبيعات عبر واتساب.</p>
 
           <form (ngSubmit)="submitInquiry()" class="inquiry-form">
@@ -118,12 +118,12 @@ import { CatalogService } from '../../services/catalog.service';
             </div>
 
             <button type="submit" class="btn-gold" style="width:100%;">
-              💬 إرسال الرسالة عبر واتساب الرسمي
+              إرسال الرسالة عبر واتساب الرسمي
             </button>
 
             @if (submittedNotice()) {
               <div class="sent-notice">
-                ✅ تم فتح واتساب بنص الرسالة المجهّز إلى الرقم {{ catalog.siteConfig.contact.whatsappDisplay }}.
+                تم فتح واتساب بنص الرسالة المجهّز إلى الرقم {{ catalog.siteConfig.contact.whatsappDisplay }}.
               </div>
             }
           </form>
@@ -187,7 +187,7 @@ import { CatalogService } from '../../services/catalog.service';
       width: 100%;
       justify-content: center;
       align-items: center;
-      background: #15803D;
+      background: #14213D;
       color: #FFFFFF;
       font-weight: 800;
       padding: 0.75rem 1rem;
@@ -233,8 +233,8 @@ import { CatalogService } from '../../services/catalog.service';
     }
 
     .sent-notice {
-      background: #DCFCE7;
-      color: #166534;
+      background: #E5E5E5;
+      color: #14213D;
       padding: 0.75rem 1rem;
       border-radius: var(--radius-sm);
       font-size: 0.88rem;

@@ -14,7 +14,7 @@ import { CatalogService } from '../../services/catalog.service';
           <span>/</span>
           <span>أنشطتنا وقطاعاتنا</span>
         </div>
-        <span class="page-hero-eyebrow">🐝 مجالات العمل والإنتاج</span>
+        <span class="page-hero-eyebrow">مجالات العمل والإنتاج</span>
         <h1>أنشطة وقطاعات شركة عالم العسل اليمني</h1>
         <p>
           نعمل عبر ستة قطاعات تخصصية متكاملة تغطي منتجات النحل، التمور الفاخرة، الزيوت الطبيعية،
@@ -33,7 +33,7 @@ import { CatalogService } from '../../services/catalog.service';
               </div>
               <div class="activity-content">
                 <div class="activity-top">
-                  <span class="activity-badge">{{ cat.icon }} {{ catalog.getCountByCategory(cat.id) }} صنفاً موثقاً</span>
+                  <span class="activity-badge">{{ catalog.getCountByCategory(cat.id) }} صنفاً موثقاً</span>
                 </div>
                 <h2>{{ cat.name }}</h2>
                 <p class="activity-summary">{{ cat.corporateSummary }}</p>
@@ -50,7 +50,7 @@ import { CatalogService } from '../../services/catalog.service';
 
                 <div class="activity-actions">
                   <a routerLink="/shop" [queryParams]="{ category: cat.id }" class="btn-gold">
-                    🛍️ تصفح أصناف هذا القطاع في المتجر
+                    تصفح أصناف هذا القطاع في المتجر
                   </a>
                   <a routerLink="/contact" class="btn-outline-dark">استفسار تجاري / جملة</a>
                 </div>
@@ -83,7 +83,7 @@ import { CatalogService } from '../../services/catalog.service';
     .activity-media {
       height: 100%;
       min-height: 260px;
-      background: #1B130B;
+      background: var(--obsidian-soft);
     }
 
     .activity-media img {
@@ -137,7 +137,7 @@ import { CatalogService } from '../../services/catalog.service';
     }
 
     .origin-pill {
-      background: #FFFDF9;
+      background: var(--bg-card);
       border: 1px solid var(--border-gold);
       color: var(--obsidian);
       padding: 0.18rem 0.65rem;

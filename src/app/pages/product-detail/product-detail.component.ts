@@ -75,14 +75,14 @@ import { CatalogService } from '../../services/catalog.service';
               @if (p.altPrices.length > 0) {
                 <div class="alt-prices">
                   @for (ap of p.altPrices; track ap) {
-                    <span class="alt-pill">📦 {{ ap }}</span>
+                    <span class="alt-pill">{{ ap }}</span>
                   }
                 </div>
               }
             </div>
 
             <div class="benefits-box">
-              <h3>🩺 الفوائد الطبية والبيولوجية الموثقة</h3>
+              <h3>الفوائد الطبية والبيولوجية الموثقة</h3>
               <ul>
                 @for (point of benefitsList(); track point) {
                   <li>{{ point }}</li>
@@ -97,9 +97,9 @@ import { CatalogService } from '../../services/catalog.service';
                 <button type="button" (click)="changeQty(1)">+</button>
               </div>
               <button type="button" class="btn-gold" style="flex:1;" (click)="addToCart(p)">
-                <span>🛒 إضافة إلى سلة الطلبات</span>
+                <span>إضافة إلى سلة الطلبات</span>
               </button>
-              <a routerLink="/shop/cart" class="btn-obsidian">عرض السلة ({{ cart.totalCount() }})</a>
+              <button type="button" class="btn-obsidian" (click)="cart.openDrawer()">عرض السلة ({{ cart.totalCount() }})</button>
             </div>
           </div>
         </div>
@@ -108,7 +108,7 @@ import { CatalogService } from '../../services/catalog.service';
         @if (relatedProducts().length > 0) {
           <div class="container" style="margin-top:4rem;">
             <div class="section-heading">
-              <span class="eyebrow">✦ من نفس القسم</span>
+              <span class="eyebrow">من نفس القسم</span>
               <h2>منتجات أخرى قد تهمك</h2>
             </div>
             <div class="related-grid">
@@ -129,7 +129,7 @@ import { CatalogService } from '../../services/catalog.service';
         }
       </section>
     } @else {
-      <section class="section-block">
+      <section class="section-block" style="padding-top:7.5rem;">
         <div class="container" style="text-align:center;">
           <h2>لم يتم العثور على المنتج المطلوب</h2>
           <p style="margin:0.75rem 0 1.5rem;">ربما تم تغيير رقم الصنف أو الرابط غير صحيح.</p>
@@ -140,8 +140,8 @@ import { CatalogService } from '../../services/catalog.service';
   `,
   styles: [`
     .detail-hero {
-      background: #1C140C;
-      padding: 1.15rem 0;
+      background: var(--obsidian);
+      padding: 6.25rem 0 1.25rem;
       border-bottom: 1px solid rgba(229, 184, 75, 0.25);
     }
 
@@ -157,7 +157,7 @@ import { CatalogService } from '../../services/catalog.service';
     }
 
     .main-img-box {
-      background: radial-gradient(circle, #FFFFFF, #F3ECE0);
+      background: radial-gradient(circle, #FFFFFF, #E5E5E5);
       border: 1.5px solid var(--border-color);
       border-radius: var(--radius-lg);
       height: 410px;
@@ -238,15 +238,16 @@ import { CatalogService } from '../../services/catalog.service';
     }
 
     .info-col h1 {
-      font-size: 1.85rem;
-      font-weight: 900;
+      font-family: var(--font-display);
+      font-size: 2.05rem;
+      font-weight: 700;
       color: var(--obsidian);
       margin-bottom: 1rem;
       line-height: 1.35;
     }
 
     .price-box {
-      background: linear-gradient(135deg, #17110B, #2B2014);
+      background: linear-gradient(135deg, var(--obsidian), var(--obsidian-soft));
       color: #FFFFFF;
       padding: 1.25rem 1.45rem;
       border-radius: var(--radius-md);
@@ -261,7 +262,7 @@ import { CatalogService } from '../../services/catalog.service';
 
     .p-lbl {
       font-size: 0.8rem;
-      color: #C7B6A2;
+      color: #E5E5E5;
       display: block;
     }
 
@@ -282,9 +283,9 @@ import { CatalogService } from '../../services/catalog.service';
     }
 
     .alt-pill {
-      background: rgba(229, 184, 75, 0.16);
-      border: 1px solid rgba(229, 184, 75, 0.4);
-      color: var(--gold-light);
+      background: rgba(252, 163, 17, 0.16);
+      border: 1px solid rgba(252, 163, 17, 0.45);
+      color: #FFFFFF;
       padding: 0.22rem 0.75rem;
       border-radius: 999px;
       font-size: 0.82rem;
@@ -321,10 +322,11 @@ import { CatalogService } from '../../services/catalog.service';
     }
 
     .benefits-box li::before {
-      content: "✦";
+      content: "•";
       position: absolute;
       right: 0;
       color: var(--gold-primary);
+      font-weight: 700;
     }
 
     .purchase-bar {
